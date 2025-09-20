@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Semantic HTML5 — Example Page</title>
+  <style>
+    /* Basic styling just to make structure clear */
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0}
+    body{line-height:1.45;padding:1rem;color:#111;background:#f7f7fb}
+    header, nav, main, footer, article, section, aside{display:block}
+    .container{max-width:1000px;margin:0 auto;background:#fff;padding:1rem;border-radius:8px;box-shadow:0 6px 18px rgba(20,20,40,0.06)}
+    header{border-bottom:1px solid #eee;padding-bottom:0.8rem}
+    nav ul{display:flex;gap:0.5rem;list-style:none;padding:0;margin:0}
+    nav a{display:inline-block;padding:0.4rem 0.6rem;border-radius:6px;text-decoration:none}
+    nav a:hover{background:#eef}
+    .layout{display:grid;grid-template-columns:1fr 300px;gap:1rem;margin-top:1rem}
+    footer{border-top:1px solid #eee;margin-top:1rem;padding-top:0.8rem;font-size:0.9rem;color:#555}
+    figure{margin:0}
+    .meta{font-size:0.9rem;color:#666}
+    table{border-collapse:collapse;width:100%}
+    table, th, td{border:1px solid #ddd}
+    th, td{padding:0.4rem;text-align:left}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Semantic HTML5 — Example Page</h1>
+      <p class="meta">A minimal example demonstrating common semantic elements and how they fit together.</p>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="home">
+      <div class="layout">
+        <div>
+          <!-- Landmark: Article -->
+          <article aria-labelledby="article-1-title">
+            <header>
+              <h2 id="article-1-title">Understanding Semantic Elements</h2>
+              <p class="meta">By <strong>Author Name</strong> — <time datetime="2025-09-19">September 19, 2025</time></p>
+            </header>
+
+            <section aria-labelledby="section-intro">
+              <h3 id="section-intro">Intro</h3>
+              <p>The <mark>semantic</mark> HTML elements communicate the document structure to browsers, search engines, and assistive technologies.</p>
+            </section>
+
+            <section aria-labelledby="section-examples">
+              <h3 id="section-examples">Examples</h3>
+
+              <figure>
+                <img src="https://via.placeholder.com/800x300.png?text=Placeholder+Image" alt="A placeholder demonstrating a figure element" width="800" height="300">
+                <figcaption>Figure: A placeholder image inside a <code>&lt;figure&gt;</code>.</figcaption>
+              </figure>
+
+              <p>Other useful elements include <code>&lt;aside&gt;</code>, <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, and form-related landmarks.</p>
+
+              <details>
+                <summary>What is &lt;aside&gt; used for?</summary>
+                <p>An <code>&lt;aside&gt;</code> contains tangentially related content, such as side notes, pull quotes, or links.</p>
+              </details>
+
+            </section>
+
+            <section aria-labelledby="section-data">
+              <h3 id="section-data">Data & Examples</h3>
+
+              <table>
+                <caption>Sample table (use sparingly for tabular data)</caption>
+                <thead>
+                  <tr><th>Metric</th><th>Value</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Progress</td><td><progress value="60" max="100">60%</progress></td></tr>
+                  <tr><td>Quality</td><td><meter value="0.7" min="0" max="1">70%</meter></td></tr>
+                </tbody>
+              </table>
+
+            </section>
+
+            <footer>
+              <p class="meta">Tags: <time datetime="2025-09">Sep 2025</time> · <span>HTML</span></p>
+            </footer>
+          </article>
+
+          <!-- Multiple articles (blog-like) -->
+          <section id="articles">
+            <h2>Recent Articles</h2>
+
+            <article>
+              <h3>Article One</h3>
+              <p>Short excerpt for article one. <a href="#">Read more</a></p>
+            </article>
+
+            <article>
+              <h3>Article Two</h3>
+              <p>Short excerpt for article two. <a href="#">Read more</a></p>
+            </article>
+          </section>
+
+          <!-- HTML Form (semantic controls) -->
+          <section aria-labelledby="contact-form">
+            <h2 id="contact-form">Contact & Feedback</h2>
+            <form action="#" method="post">
+              <fieldset>
+                <legend>Send us a message</legend>
+
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name">
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com">
+
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                  <option>General</option>
+                  <option>Bug report</option>
+                  <option>Feature request</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" placeholder="Write your message..."></textarea>
+
+                <button type="submit">Send</button>
+
+              </fieldset>
+            </form>
+          </section>
+
+        </div>
+
+        <!-- Aside: sidebar content -->
+        <aside aria-label="Sidebar">
+          <section>
+            <h4>About this demo</h4>
+            <p>This aside contains related information and small widgets.</p>
+          </section>
+
+          <section>
+            <h4>Quick facts</h4>
+            <ul>
+              <li><strong>Language:</strong> HTML5</li>
+              <li><strong>Example date:</strong> <time datetime="2025-09-19">Sept 19, 2025</time></li>
+            </ul>
+          </section>
+
+          <section>
+            <h4>Contact</h4>
+            <address>
+              Example Org<br>
+              123 Example St.<br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; <time datetime="2025">2025</time> Example Org. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <ul>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#terms">Terms</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

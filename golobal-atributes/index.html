@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root" class="page" title="Global Attributes Demo" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Attributes Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.5; padding: 20px; }
+    section { border: 1px solid #ccc; margin: 12px 0; padding: 12px; border-radius: 6px; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body spellcheck="true" contenteditable="false" tabindex="0">
+
+  <h1 id="title" title="Main Title" accesskey="h">HTML Global Attributes Demo</h1>
+
+  <section id="example1" class="demo" lang="en" draggable="true">
+    <h2 title="ID and Class attributes">ID and Class</h2>
+    <p id="para1" class="highlight" title="This is a paragraph">This paragraph demonstrates <code>id</code> and <code>class</code> attributes.</p>
+  </section>
+
+  <section id="example2" data-info="custom-data" tabindex="1">
+    <h2>Data Attributes</h2>
+    <p data-user="123" data-role="admin">This paragraph stores custom information with <code>data-*</code> attributes.</p>
+  </section>
+
+  <section id="example3" aria-labelledby="label1">
+    <h2 id="label1">Accessibility Attributes</h2>
+    <button aria-label="Close window" title="Close">✕</button>
+    <p aria-hidden="true">This text is hidden from assistive technology with <code>aria-hidden</code>.</p>
+  </section>
+
+  <section id="example4">
+    <h2>Other Attributes</h2>
+    <p draggable="true">This paragraph is draggable.</p>
+    <p hidden>This paragraph is hidden using the <code>hidden</code> attribute.</p>
+    <p contenteditable="true" spellcheck="false">This paragraph is editable with spellcheck disabled.</p>
+  </section>
+
+  <footer id="footer" role="contentinfo" title="Footer">This is the footer section.</footer>
+
+</body>
+</html>
+
